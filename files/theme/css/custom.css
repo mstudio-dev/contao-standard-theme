@@ -1,19 +1,17 @@
 /**
  * custom.css — Brand- und Projekt-Anpassungen
- * Contao Standard Theme
+ * Contao Standard Theme (MSTUDiO)
  *
  * ╔══════════════════════════════════════════════════════════════════╗
  * ║  REGEL: Diese Datei darf NUR :root-Variablen enthalten.         ║
  * ║  Keine Selektoren, keine Regeln außerhalb von :root.            ║
  * ║  Alle Layout-/Stil-Änderungen gehören in 03-components.css      ║
  * ║  oder in eine projekt-spezifische Komponenten-Datei.            ║
- * ║                                                                  ║
- * ║  CI-Check: scripts/ci/check-custom-css.sh prüft auf Selektoren. ║
  * ╚══════════════════════════════════════════════════════════════════╝
  *
- * Ladereihenfolge (wird in layout.html.twig bestimmt):
+ * Ladereihenfolge (in ms_layout.html.twig):
  *   01-tokens → 02-framework → 03-components → 04-utilities
- *   → 05-accessibility → custom.css
+ *   → 05-accessibility → 06-mstudio-bausteine → custom.css
  *
  * Kontrastprüfung:
  *   Alle Farbpaare prüfen unter https://www.myndex.com/APCA/
@@ -24,9 +22,10 @@
 
   :root {
 
-    /* ── Primärfarbe des Projekts ─────────────────────────────────────────── */
-    /* Beispiel: Blau ~5.2:1 Kontrast auf weißem Hintergrund              */
-    /* --color-primary:       oklch(0.60 0.23 250); */
+    /* ── Primärfarbe des Projekts (immer als Hex-Wert) ───────────────────── */
+    /* --color-primary:        #1d5fa7; */
+    /* --color-primary-hover:  #174d88; */
+    /* --color-primary-active: #123c6b; */
 
     /* ── Logo-Dimensionen ────────────────────────────────────────────────── */
     /* --logo-height:         60px;   */
@@ -39,40 +38,28 @@
     /* ── Container-Breite ─────────────────────────────────────────────────── */
     /* --container-max:       1200px; */
 
-    /* ── Farb-Overrides (OKLCH) ────────────────────────────────────────────── */
-    /*
-     * OKLCH-Syntax: oklch(Lightness Chroma Hue)
-     *   L: 0–1  (0 = schwarz, 1 = weiß)
-     *   C: 0–0.4 (0 = grau, ~0.3 = sehr satt)
-     *   H: 0–360 (0/360 = rot, 120 = grün, 250 = blau, 300 = violett)
-     *
-     * Empfehlung: Primärfarbe erst im Tool https://oklch.com/#... wählen,
-     * dann Kontrast mit https://www.myndex.com/APCA/ prüfen.
-     *
-     * Beispiel: Grünes Brand
-     * --color-primary:         oklch(0.52 0.18 145);
-     * --color-primary-hover:   oklch(0.47 0.18 145);
-     *
-     * Beispiel: Rotes Brand
-     * --color-primary:         oklch(0.52 0.22 25);
-     * --color-primary-hover:   oklch(0.47 0.22 25);
-     */
+    /* ── Beispiel: Grünes Brand (Hex) ────────────────────────────────────── */
+    /* --color-primary:        #1e6f43; */
+    /* --color-primary-hover:  #175835; */
+    /* --color-primary-active: #114328; */
+
+    /* ── Beispiel: Rotes Brand (Hex) ─────────────────────────────────────── */
+    /* --color-primary:        #b91c1c; */
+    /* --color-primary-hover:  #991b1b; */
+    /* --color-primary-active: #7f1d1d; */
 
     /* ── Radien ───────────────────────────────────────────────────────────── */
     /* --radius:               0.25rem;  */
     /* --radius-lg:            0.5rem;   */
 
     /* ── Schatten ──────────────────────────────────────────────────────────── */
-    /* --shadow:    0 2px 6px oklch(0 0 0 / 0.12); */
-
-    /* ── Swiper-Overrides ─────────────────────────────────────────────────── */
-    /* --swiper-theme-color:   var(--color-primary); */
+    /* --shadow:    0 2px 6px rgba(0, 0, 0, 0.12); */
   }
 
   /* Dark-Mode Overrides (nur :root-Variablen!) */
   @media (prefers-color-scheme: dark) {
     :root {
-      /* --color-primary: oklch(0.70 0.20 250); */
+      /* --color-primary: #60a5fa; */
     }
   }
 

@@ -1,0 +1,97 @@
+{#
+  templates/error/service_unavailable.html.twig
+  Globale Wartungsseite für Contao 5.7 (wird bei `contao:maintenance-mode on`
+  einmalig nach var/maintenance.html gerendert).
+
+  Eigenständiges HTML mit Inline-CSS, ohne Theme-CSS und ohne JS, damit die Seite
+  auch dann sauber ausgeliefert wird, wenn die Installation im Wartungsfall stillsteht.
+  Nach Änderungen am Template Wartungsmodus aus- und wieder einschalten.
+#}
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Wartungsarbeiten – Wir sind gleich wieder da</title>
+  <style>
+    :root {
+      --bg: #f7f8fa;
+      --card: #ffffff;
+      --text: #1a1a1a;
+      --muted: #5a6270;
+      --accent: #1d5fa7;
+      --border: #d8dce2;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141619;
+        --card: #1e2228;
+        --text: #ebebeb;
+        --muted: #9ca3af;
+        --accent: #60a5fa;
+        --border: #3a414d;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 1.5rem;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.6;
+    }
+    main {
+      width: 100%;
+      max-width: 34rem;
+      padding: 2.25rem 2rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      text-align: center;
+    }
+    .icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 3.5rem;
+      height: 3.5rem;
+      margin-bottom: 1.25rem;
+      border-radius: 9999px;
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
+      color: var(--accent);
+    }
+    h1 {
+      margin: 0 0 0.75rem;
+      font-size: 1.5rem;
+      line-height: 1.25;
+    }
+    p {
+      margin: 0 0 1rem;
+      color: var(--muted);
+    }
+    p:last-child { margin-bottom: 0; }
+    a {
+      color: var(--accent);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="icon" aria-hidden="true">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+      </svg>
+    </div>
+    <h1>Wir sind gleich wieder da</h1>
+    <p>Diese Website wird gerade gewartet und aktualisiert. Bitte schauen Sie in wenigen Minuten noch einmal vorbei.</p>
+    <p>In dringenden Fällen schreiben Sie uns gern eine E-Mail.</p>
+  </main>
+</body>
+</html>

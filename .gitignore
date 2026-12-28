@@ -1,3 +1,12 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+
+# DDEV generated certs & runtime
+/.ddev/traefik/
+/.ddev/.dbimageBuild/
+/.ddev/.webimageBuild/
+
 # Configuration
 /.env.local
 
@@ -19,11 +28,11 @@
 # Custom: Only track specific theme files
 # ========================================
 
-# Ignore all files by default
+# Ignore all files and templates by default
 /files/*
 /templates/*
 
-# But track our custom theme assets
+# Track our custom theme assets
 !/files/theme/
 /files/theme/*
 !/files/theme/css/
@@ -35,13 +44,14 @@
 !/files/theme/fonts/
 !/files/theme/fonts/**
 
-# And track our custom page templates
+# Track custom page, error, module, and content-element templates
 !/templates/page/
 /templates/page/*
 !/templates/page/layout.html.twig
 !/templates/page/ms_layout.html.twig
-
-# And track custom module and content-element templates
+!/templates/error/
+!/templates/error/**
 !/templates/mod_article.html.twig
+!/templates/mod_eventlist_rueckblick.html.twig
 !/templates/content_element/
 !/templates/content_element/**

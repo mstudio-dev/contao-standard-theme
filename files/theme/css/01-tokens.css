@@ -1,55 +1,55 @@
 /**
  * 01-tokens.css — Design Tokens
- * Contao Standard Theme
+ * Contao Standard Theme (MSTUDiO)
  *
- * Alle Farben als OKLCH, prefers-color-scheme Dark Mode.
+ * Alle Farben als Hex-Werte (MSTUDiO-Standard), prefers-color-scheme Dark Mode.
  *
  * Kontrastprüfung (WCAG AA):
  *   • Text normal (≥4.5:1): --color-on-surface auf --color-surface
  *   • Großer Text / UI (≥3:1): --color-primary auf --color-surface
- *   Testmethode: https://www.myndex.com/APCA/ oder browser-native devtools
- *   Beide Farbpaare in hellen und dunklen Modus manuell prüfen.
+ *   Testmethode: https://www.myndex.com/APCA/ oder Browser-DevTools
+ *   Beide Farbpaare im hellen und dunklen Modus manuell prüfen.
  */
 
 @layer tokens {
 
   :root {
 
-    /* ── Farben (OKLCH: Lightness Chroma Hue) ────────────────────────────── */
+    /* ── Farben (Hex) ─────────────────────────────────────────────────────── */
 
     /* Brand-Farben — nur in custom.css überschreiben */
-    --color-primary:         oklch(0.60 0.23 250);   /* Kontrast vs. surface ~5.2:1 */
-    --color-primary-hover:   oklch(0.55 0.23 250);
-    --color-primary-active:  oklch(0.50 0.23 250);
-    --color-secondary:       oklch(0.55 0.02 265);
+    --color-primary:         #1d5fa7;   /* Kontrast vs. #fcfcfc ~6.3:1 */
+    --color-primary-hover:   #174d88;
+    --color-primary-active:  #123c6b;
+    --color-secondary:       #5a6270;
 
     /* Oberflächen */
-    --color-surface:         oklch(0.99 0 0);        /* fast weiß */
-    --color-surface-variant: oklch(0.96 0 0);
-    --color-surface-raised:  oklch(0.97 0 0);
-    --color-on-surface:      oklch(0.15 0 0);        /* Kontrast vs. surface ~14:1 */
-    --color-on-primary:      oklch(0.99 0 0);
+    --color-surface:         #fcfcfc;
+    --color-surface-variant: #f3f4f6;
+    --color-surface-raised:  #f7f8fa;
+    --color-on-surface:      #1a1a1a;   /* Kontrast vs. #fcfcfc ~16.8:1 */
+    --color-on-primary:      #ffffff;
 
     /* Ränder */
-    --color-border:          oklch(0.80 0 0);
-    --color-border-focus:    oklch(0.60 0.23 250);
+    --color-border:          #c7cbd1;
+    --color-border-focus:    #1d5fa7;
 
     /* Semantische Farben */
-    --color-error:           oklch(0.55 0.20 25);
-    --color-error-surface:   oklch(0.95 0.05 25);
-    --color-error-on:        oklch(0.30 0.12 25);
+    --color-error:           #b91c1c;
+    --color-error-surface:   #fef2f2;
+    --color-error-on:        #7f1d1d;
 
-    --color-success:         oklch(0.55 0.15 145);
-    --color-success-surface: oklch(0.95 0.06 145);
-    --color-success-on:      oklch(0.30 0.10 145);
+    --color-success:         #15803d;
+    --color-success-surface: #f0fdf4;
+    --color-success-on:      #14532d;
 
-    --color-warning:         oklch(0.60 0.15 75);
-    --color-warning-surface: oklch(0.96 0.06 75);
-    --color-warning-on:      oklch(0.30 0.10 75);
+    --color-warning:         #b45309;
+    --color-warning-surface: #fffbeb;
+    --color-warning-on:      #78350f;
 
-    --color-info:            oklch(0.55 0.12 230);
-    --color-info-surface:    oklch(0.95 0.05 230);
-    --color-info-on:         oklch(0.25 0.10 230);
+    --color-info:            #0369a1;
+    --color-info-surface:    #f0f9ff;
+    --color-info-on:         #0c4a6e;
 
     /* ── Typografie ──────────────────────────────────────────────────────── */
 
@@ -66,14 +66,14 @@
     --font-size-3xl:  1.875rem;
     --font-size-4xl:  2.25rem;
 
-    --line-height-tight:  1.25;
-    --line-height-base:   1.6;
-    --line-height-relaxed:1.75;
+    --line-height-tight:   1.25;
+    --line-height-base:    1.6;
+    --line-height-relaxed: 1.75;
 
-    --font-weight-normal: 400;
-    --font-weight-medium: 500;
-    --font-weight-semibold:600;
-    --font-weight-bold:   700;
+    --font-weight-normal:   400;
+    --font-weight-medium:   500;
+    --font-weight-semibold: 600;
+    --font-weight-bold:     700;
 
     /* ── Abstände (4-px-Skala) ───────────────────────────────────────────── */
 
@@ -100,12 +100,12 @@
 
     /* ── Schatten ────────────────────────────────────────────────────────── */
 
-    --shadow-xs: 0 1px 2px oklch(0 0 0 / 0.06);
-    --shadow-sm: 0 1px 3px oklch(0 0 0 / 0.10);
-    --shadow:    0 2px 6px oklch(0 0 0 / 0.12);
-    --shadow-md: 0 4px 12px oklch(0 0 0 / 0.14);
-    --shadow-lg: 0 8px 24px oklch(0 0 0 / 0.16);
-    --shadow-xl: 0 16px 48px oklch(0 0 0 / 0.18);
+    --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.06);
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.10);
+    --shadow:    0 2px 6px rgba(0, 0, 0, 0.12);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.14);
+    --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.16);
+    --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.18);
 
     /* ── Übergänge ───────────────────────────────────────────────────────── */
 
@@ -134,6 +134,11 @@
     --logo-height-mobile: 44px;
     --logo-max-width:     180px;
 
+    /* ── Daumenleiste (mobil) ────────────────────────────────────────────── */
+
+    --daumenleiste-hoehe:  4.25rem;
+    --daumenleiste-gesamt: calc(var(--daumenleiste-hoehe) + env(safe-area-inset-bottom, 0px));
+
     /* ── Z-Index-Skala ───────────────────────────────────────────────────── */
 
     --z-base:     0;
@@ -149,23 +154,23 @@
   /* ── Dark Mode ─────────────────────────────────────────────────────────── */
   @media (prefers-color-scheme: dark) {
     :root {
-      --color-primary:         oklch(0.70 0.20 250);
-      --color-primary-hover:   oklch(0.75 0.20 250);
-      --color-primary-active:  oklch(0.78 0.20 250);
-      --color-secondary:       oklch(0.65 0.03 265);
+      --color-primary:         #60a5fa;
+      --color-primary-hover:   #93c5fd;
+      --color-primary-active:  #bfdbfe;
+      --color-secondary:       #9ca3af;
 
-      --color-surface:         oklch(0.14 0 0);
-      --color-surface-variant: oklch(0.20 0 0);
-      --color-surface-raised:  oklch(0.22 0 0);
-      --color-on-surface:      oklch(0.92 0 0);
-      --color-on-primary:      oklch(0.10 0 0);
+      --color-surface:         #141619;
+      --color-surface-variant: #1e2228;
+      --color-surface-raised:  #242931;
+      --color-on-surface:      #ebebeb;
+      --color-on-primary:      #0f141a;
 
-      --color-border:          oklch(0.32 0 0);
-      --color-border-focus:    oklch(0.70 0.20 250);
+      --color-border:          #3a414d;
+      --color-border-focus:    #60a5fa;
 
-      --shadow:    0 2px 8px oklch(0 0 0 / 0.40);
-      --shadow-md: 0 4px 16px oklch(0 0 0 / 0.50);
-      --shadow-lg: 0 8px 32px oklch(0 0 0 / 0.60);
+      --shadow:    0 2px 8px rgba(0, 0, 0, 0.40);
+      --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.50);
+      --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.60);
     }
   }
 

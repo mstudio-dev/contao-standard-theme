@@ -1,0 +1,44 @@
+{#
+  templates/mod_eventlist_rueckblick.html.twig
+  Zugeklappter Rückblick für vergangene Termine (Contao 5.7, ohne JS)
+
+  Backend-Einrichtung:
+    1. Zweites Eventlist-Modul anlegen (Anzeigeformat: past_365, absteigend)
+    2. Individuelles Template: mod_eventlist_rueckblick
+    3. Modul unter den kommenden Terminen einbinden
+#}
+{% extends '@Contao/mod_eventlist.html.twig' %}
+
+{% block wrapper %}
+    {% set ist_detail = app.request.attributes.get('parameters') is not empty %}
+    {% set hat_events = events|default('')|trim is not empty %}
+    {% if hat_events and not ist_detail %}
+        {% set anzahl = events|split('<article')|length - 1 %}
+        <details class="termin-rueckblick">
+            <summary class="termin-rueckblick__summary">
+                <h2 class="termin-rueckblick__titel">{{ headline|default('Rückblick') }}</h2>
+                <span class="termin-rueckblick__aktion">
+                    <span class="termin-rueckblick__text--auf">
+                        Vergangene Termine anzeigen{% if anzahl > 0 %} ({{ anzahl }} {{ anzahl == 1 ? 'Termin' : 'Termine' }}){% endif %}
+                    </span>
+                    <span class="termin-rueckblick__text--zu">Vergangene Termine ausblenden</span>
+                    <svg class="termin-rueckblick__pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                        <path d="M6 9l6 6 6-6"/>
+                    </svg>
+                </span>
+            </summary>
+            <div class="termin-rueckblick__inhalt">
+                {% block headline %}
+                    <p class="termin-rueckblick__hinweis">
+                        Diese Veranstaltungen liegen bereits hinter uns. Berichte dazu finden Sie unter Aktuelles.
+                    </p>
+                {% endblock %}
+                {% block content %}
+                    <div class="termin-rueckblick__liste">
+                        {{ events|raw }}
+                    </div>
+                {% endblock %}
+            </div>
+        </details>
+    {% endif %}
+{% endblock %}

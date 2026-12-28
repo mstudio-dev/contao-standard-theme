@@ -1,9 +1,9 @@
 /**
  * 05-accessibility.css — Skip-Links, Visually-Hidden, Fokus, Reduced-Motion
- * Contao Standard Theme
+ * Contao Standard Theme (MSTUDiO)
  *
  * WCAG 2.1 AA / BITV 2.0 / BFSG
- * Kriteria: 1.4.3 Kontrast, 2.1 Tastatur, 2.4.7 Fokus sichtbar,
+ * Kriterien: 1.4.3 Kontrast, 2.1 Tastatur, 2.4.7 Fokus sichtbar,
  *            1.4.13 Inhalt bei Hover/Focus, 2.5.3 Label in Name
  */
 
@@ -75,19 +75,16 @@
 
   /* ── Fokus-Indikatoren ───────────────────────────────────────────────────── */
 
-  /* Globaler Fallback: sichtbarer Fokus für alle interaktiven Elemente */
   :focus-visible {
     outline: 3px solid var(--color-border-focus);
     outline-offset: 3px;
     border-radius: var(--radius-sm);
   }
 
-  /* Fokus nur per Tastatur (nicht bei Mausklick) */
   :focus:not(:focus-visible) {
     outline: none;
   }
 
-  /* Hoher Kontrast: deutlicherer Fokus */
   @media (forced-colors: active) {
     :focus-visible {
       outline: 3px solid ButtonText;
@@ -96,9 +93,7 @@
   }
 
   /* ── Touch-Targets ───────────────────────────────────────────────────────── */
-  /* Konkrete min-height-Werte (44×44 px) sind in 03-components.css gesetzt.   */
 
-  /* Pseudo-Element-Erweiterung für kleine Icons/Links */
   .touch-target-extend {
     position: relative;
 
@@ -129,7 +124,6 @@
     width: auto;
   }
 
-  /* Status-/Live-Region für AJAX-Meldungen */
   #a11y-live-region {
     position: absolute;
     width: 1px;
@@ -147,22 +141,25 @@
       scroll-behavior: auto;
     }
 
-    .skip-link {
+    .skip-link,
+    .nach-oben,
+    .termin-rueckblick__pfeil {
       transition: none;
     }
 
     .modal,
     .modal-overlay,
     .dropdown__menu,
-    .card--link {
+    .card--link,
+    .main-nav__panel {
       transition: none;
+      animation: none;
       transform: none;
     }
 
-    /* Animationen deaktivieren */
-    @keyframes fadeIn      { from { opacity: 1; } to { opacity: 1; } }
-    @keyframes slideDown   { from { transform: none; } }
-    @keyframes slideUp     { from { transform: none; } }
+    @keyframes fadeIn    { from { opacity: 1; } to { opacity: 1; } }
+    @keyframes slideDown { from { transform: none; } }
+    @keyframes slideUp   { from { transform: none; } }
   }
 
   /* ── Kontrast bei High-Contrast-Modus ────────────────────────────────────── */
@@ -170,9 +167,9 @@
   @media (prefers-contrast: more) {
 
     :root {
-      --color-border: oklch(0.50 0 0);
-      --color-primary: oklch(0.45 0.25 250);
-      --color-on-surface: oklch(0.05 0 0);
+      --color-border:     #595959;
+      --color-primary:    #0f4380;
+      --color-on-surface: #0a0a0a;
     }
 
     a {
@@ -190,6 +187,8 @@
 
     .skip-links,
     .nav-toggle,
+    .daumenleiste,
+    .nach-oben,
     .syndication,
     [data-no-print] {
       display: none !important;
@@ -212,27 +211,23 @@
 
   /* ── Fokus-Indikatoren für spezifische Komponenten ───────────────────────── */
 
-  /* Nav-Links im hellen Header */
   #header nav a:focus-visible,
   #header nav button:focus-visible {
     outline-color: var(--color-on-primary);
-    background: oklch(from var(--color-on-primary) l c h / 0.2);
+    background: color-mix(in srgb, var(--color-on-primary) 20%, transparent);
   }
 
-  /* Paginierung */
   nav.pagination a:focus-visible {
     outline: 2px solid var(--color-border-focus);
     outline-offset: 2px;
   }
 
-  /* ── Textalternativ für dekorative Icons ─────────────────────────────────── */
+  /* ── Textalternativen für SVGs ───────────────────────────────────────────── */
 
-  /* Dekoratives SVG */
   svg[aria-hidden="true"] {
     pointer-events: none;
   }
 
-  /* Informatives SVG mit Titel */
   svg:not([aria-hidden]) {
     overflow: visible;
   }

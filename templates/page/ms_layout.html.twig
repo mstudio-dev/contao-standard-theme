@@ -1,26 +1,30 @@
 {#
   templates/page/ms_layout.html.twig
-  Contao Standard Theme — Page Layout
+  Contao Standard Theme (MSTUDiO) — Page Layout
 
   Extends @Contao/page/layout.html.twig.
 
   Slots im <head>:
-    head_meta  → JSON-LD, Custom Meta, Analytics-Head-Snippets
+    head_meta  → JSON-LD, Custom Meta (cookiefrei, ohne externe Tracker)
   Slots im <body>:
     header, before, left, main, right, after, footer  → Layout-Sektionen
-    body_end   → deferred JS, Analytics-Body-Snippets (z.B. GTM noscript)
+    body_end   → projektspezifische Deferred-Skripte
 
   CSS-Ladereihenfolge (Infrastruktur, bleibt hardcodiert):
-    01-tokens → 02-framework → 03-components → 04-utilities → 05-accessibility → custom.css
+    01-tokens → 02-framework → 03-components → 04-utilities
+    → 05-accessibility → 06-mstudio-bausteine → custom.css
 
   Template im Backend: Layout → Seitenlayout → Template → "ms_layout"
 #}
 
 {% extends '@Contao/page/layout.html.twig' %}
 
-{# ── <head>: CSS-Infrastruktur + head_meta Slot ────────────────────────────── #}
+{# ── <head>: JS-Klasse, CSS-Infrastruktur + head_meta Slot ────────────────── #}
 {% block end_of_head %}
     {{ parent() }}
+
+    {# Progressive Enhancement: Klasse .js vor dem ersten Render setzen #}
+    <script nonce="{{ csp_nonce('script-src') }}">document.documentElement.classList.add('js');</script>
 
     {# SVG-Sprite vorladen #}
     <link rel="preload" href="{{ asset('files/theme/img/sprite.svg') }}" as="image" type="image/svg+xml">
@@ -31,16 +35,18 @@
     <link rel="stylesheet" href="{{ asset('files/theme/css/03-components.css') }}">
     <link rel="stylesheet" href="{{ asset('files/theme/css/04-utilities.css') }}">
     <link rel="stylesheet" href="{{ asset('files/theme/css/05-accessibility.css') }}">
+    <link rel="stylesheet" href="{{ asset('files/theme/css/06-mstudio-bausteine.css') }}">
     <link rel="stylesheet" href="{{ asset('files/theme/css/custom.css') }}">
 
-    {# head_meta: JSON-LD, Open Graph Ergänzungen, Analytics-Head, Custom Meta #}
-    {# Befüllung über Theme-Inhaltselemente im Backend:                         #}
-    {# Design → Theme → Inhaltselemente → Typ HTML → Template "html--jsonld-*"  #}
+    {# head_meta: JSON-LD, Open Graph Ergänzungen, Custom Meta #}
     {% slot head_meta %}{% endslot %}
 {% endblock %}
 
 {# ── <body>: Seitenstruktur ────────────────────────────────────────────────── #}
 {% block body_content %}
+
+    {# Sprungziel für den „Nach oben“-Knopf — allererstes Element vor dem Skip-Link #}
+    <span id="seitenanfang" tabindex="-1"></span>
 
     <div id="wrapper">
 
@@ -100,12 +106,82 @@
 
     </div>{# /wrapper #}
 
+    {# ── Mobile Daumenleiste (im Projekt-Template überschreiben/anpassen) ───── #}
+    {# Aliase im Projekt abgleichen: index, aktuelles, termine                   #}
+    {% block daumenleiste %}
+        {% set pfad = app.request.pathInfo %}
+        {% set url_start = insert_tag('link_url::index') %}
+        {% set url_aktuelles = insert_tag('link_url::aktuelles') %}
+        {% set url_termine = insert_tag('link_url::termine') %}
+        {% if url_start %}
+            <nav class="daumenleiste" aria-label="Schnellzugriff">
+                <ul class="daumenleiste__liste">
+                    <li>
+                        {% set aktiv_start = pfad == '/' or pfad == '/index' or pfad == '/index.html' %}
+                        <a href="{{ url_start }}" class="daumenleiste__ziel{% if aktiv_start %} is-active{% endif %}"{% if aktiv_start %} aria-current="page"{% endif %}>
+                            <span class="daumenleiste__icon">
+                                <svg aria-hidden="true" focusable="false"><use href="{{ asset('files/theme/img/sprite.svg') }}#icon-home"/></svg>
+                            </span>
+                            <span>Start</span>
+                        </a>
+                    </li>
+                    {% if url_aktuelles %}
+                        <li>
+                            {% set ziel_akt = '/' ~ url_aktuelles|trim('/') %}
+                            {% set aktiv_akt = pfad starts with ziel_akt %}
+                            <a href="{{ url_aktuelles }}" class="daumenleiste__ziel{% if aktiv_akt %} is-active{% endif %}"{% if pfad == ziel_akt %} aria-current="page"{% endif %}>
+                                <span class="daumenleiste__icon">
+                                    <svg aria-hidden="true" focusable="false"><use href="{{ asset('files/theme/img/sprite.svg') }}#icon-document"/></svg>
+                                </span>
+                                <span>Aktuelles</span>
+                            </a>
+                        </li>
+                    {% endif %}
+                    {% if url_termine %}
+                        <li>
+                            {% set ziel_term = '/' ~ url_termine|trim('/') %}
+                            {% set aktiv_term = pfad starts with ziel_term %}
+                            <a href="{{ url_termine }}" class="daumenleiste__ziel{% if aktiv_term %} is-active{% endif %}"{% if pfad == ziel_term %} aria-current="page"{% endif %}>
+                                <span class="daumenleiste__icon">
+                                    <svg aria-hidden="true" focusable="false"><use href="{{ asset('files/theme/img/sprite.svg') }}#icon-calendar"/></svg>
+                                </span>
+                                <span>Termine</span>
+                            </a>
+                        </li>
+                    {% endif %}
+                    <li class="daumenleiste__menue-item">
+                        <button type="button" class="daumenleiste__ziel" aria-expanded="false" data-nav-toggle>
+                            <span class="daumenleiste__icon daumenleiste__icon--auf">
+                                <svg aria-hidden="true" focusable="false"><use href="{{ asset('files/theme/img/sprite.svg') }}#icon-menu"/></svg>
+                            </span>
+                            <span class="daumenleiste__icon daumenleiste__icon--zu">
+                                <svg aria-hidden="true" focusable="false"><use href="{{ asset('files/theme/img/sprite.svg') }}#icon-x"/></svg>
+                            </span>
+                            <span class="daumenleiste__label--auf">Menü</span>
+                            <span class="daumenleiste__label--zu">Schließen</span>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+        {% endif %}
+    {% endblock %}
+
+    {# ── Barrierearmer „Nach oben“-Knopf (nach dem Footer = letzter Tab-Schritt) ── #}
+    <a href="#seitenanfang" class="nach-oben">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M12 19V5"/>
+            <path d="M5 12l7-7 7 7"/>
+        </svg>
+        <span>Nach oben</span>
+    </a>
+
 {% endblock %}
 
-{# ── vor </body>: deferred JS, Analytics-Body ──────────────────────────────── #}
-{# body_end: Theme-Inhaltselemente für GTM noscript, Cookie-JS, Theme-JS       #}
-{# Design → Theme → Inhaltselemente → Typ HTML → Template "html--gtm-body" etc.#}
+{# ── vor </body>: MSTUDiO ES-Module + body_end Slot ───────────────────────── #}
 {% block end_of_body %}
     {{ parent() }}
+    <script type="module" src="{{ asset('files/theme/js/nach-oben.js') }}"></script>
+    <script type="module" src="{{ asset('files/theme/js/daumenleiste.js') }}"></script>
+    <script type="module" src="{{ asset('files/theme/js/lightbox.js') }}"></script>
     {% slot body_end %}{% endslot %}
 {% endblock %}
